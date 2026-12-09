@@ -1,0 +1,20 @@
+groups:
+  - name: lab
+    rules:
+      # Экспортер недоступен
+      - alert: NodeDown
+        expr: up{job="node"} == 0
+        for: <ВПИШИТЕ длительность, например 1m>
+        labels:
+          severity: critical
+        annotations:
+          summary: "node_exporter недоступен"
+
+      # Высокая загрузка CPU
+      - alert: HighCPU
+        expr: 100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100) > <ВПИШИТЕ порог в процентах>
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU выше порога"

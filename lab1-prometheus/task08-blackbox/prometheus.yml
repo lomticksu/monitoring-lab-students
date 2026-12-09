@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Синтетические проверки через blackbox exporter.
+  # В targets — адреса ПРОВЕРЯЕМЫХ сайтов, а не exporter'а.
+  - job_name: "blackbox"
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          - http://prometheus:9090/-/healthy
+          - https://github.com
+    relabel_configs:
+      # адрес сайта -> параметр ?target= для exporter'а
+      - source_labels: [__address__]
+        target_label: __param_target
+      # адрес сайта -> лейбл instance (красиво в выдаче)
+      - source_labels: [__param_target]
+        target_label: instance
+      # а опрашивать Prometheus будет сам exporter
+      - target_label: __address__
+        replacement: <ВПИШИТЕ адрес blackbox exporter, порт 9115>

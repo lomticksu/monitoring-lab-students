@@ -1,0 +1,20 @@
+services:
+  prometheus:
+    image: prom/prometheus:v3.8.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./:/etc/prometheus:ro
+      - <ВПИШИТЕ имя тома>:/prometheus
+
+  node-exporter:
+    image: prom/node-exporter:v1.13.1
+    ports:
+      - "9100:9100"
+    command:
+      - --path.rootfs=/host
+    volumes:
+      - /:/host:ro
+
+volumes:
+  <ВПИШИТЕ имя тома>:

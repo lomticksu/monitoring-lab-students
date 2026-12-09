@@ -1,0 +1,11 @@
+# Конфигурация Prometheus: что опрашивать и как часто
+
+global:
+  scrape_interval: <ВПИШИТЕ интервал опроса, например 15s>
+
+scrape_configs:
+  # Prometheus умеет отдавать метрики о самом себе —
+  # первая цель для проверки
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["<ВПИШИТЕ адрес и порт самого Prometheus>"]

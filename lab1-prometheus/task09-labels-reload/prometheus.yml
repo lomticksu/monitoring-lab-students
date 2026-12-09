@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Цель со своими лейблами: они добавятся ко всем её метрикам
+  - job_name: "node"
+    static_configs:
+      - targets: ["node-exporter:9100"]
+        labels:
+          env: "<ВПИШИТЕ окружение, например lab>"
+          team: "<ВПИШИТЕ название команды>"
+
+  # Цели из файла targets.json — можно менять без перезапуска и reload
+  - job_name: "file-targets"
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/targets.json

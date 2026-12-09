@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+
+# Откуда читать правила алертов
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+# Куда слать сработавшие алерты
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: "node"
+    static_configs:
+      - targets: ["node-exporter:9100"]

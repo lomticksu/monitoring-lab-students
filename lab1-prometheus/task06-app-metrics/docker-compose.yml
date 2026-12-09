@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    ports:
+      - "5001:5001"
+
+  prometheus:
+    image: prom/prometheus:v3.8.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./:/etc/prometheus:ro
+      - <ВПИШИТЕ имя тома>:/prometheus
+
+  grafana:
+    image: grafana/grafana:13.3
+    ports:
+      - "3000:3000"
+
+volumes:
+  <ВПИШИТЕ имя тома>:
