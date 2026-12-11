@@ -10,7 +10,7 @@ services:
       - "9090:9090"
     volumes:
       - ./:/etc/prometheus:ro
-      - <ВПИШИТЕ имя тома>:/prometheus
+      - prometheus-data:/prometheus
 
   grafana:
     image: grafana/grafana:13.3
@@ -18,4 +18,4 @@ services:
       - "3000:3000"
 
 volumes:
-  <ВПИШИТЕ имя тома>:
+  prometheus-data:

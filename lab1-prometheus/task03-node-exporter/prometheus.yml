@@ -6,8 +6,6 @@ scrape_configs:
     static_configs:
       - targets: ["localhost:9090"]
 
-  # Вторая цель: метрики машины.
-  # Сервисы в одном compose-файле видят друг друга по имени сервиса.
   - job_name: "node"
     static_configs:
-      - targets: ["<ВПИШИТЕ адрес node_exporter, порт 9100>"]
+      - targets: ["node-exporter:9100"]

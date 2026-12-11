@@ -2,7 +2,7 @@ services:
   db:
     image: postgres:16
     environment:
-      POSTGRES_PASSWORD: <ВПИШИТЕ пароль>
+      POSTGRES_PASSWORD: Qwerty12345
       POSTGRES_DB: shop
     volumes:
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
@@ -11,7 +11,7 @@ services:
   postgres-exporter:
     image: quay.io/prometheuscommunity/postgres-exporter:v0.17.1
     environment:
-      DATA_SOURCE_NAME: postgresql://postgres:<ВПИШИТЕ тот же пароль>@db:5432/shop?sslmode=disable
+      DATA_SOURCE_NAME: postgresql://postgres:Qwerty12345@db:5432/shop?sslmode=disable
     ports:
       - "9187:9187"
     depends_on:

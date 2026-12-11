@@ -9,4 +9,4 @@ scrape_configs:
   # Наше приложение. Адрес — имя сервиса из docker-compose.yml.
   - job_name: "app"
     static_configs:
-      - targets: ["<ВПИШИТЕ адрес приложения, порт 5001>"]
+      - targets: ["app:5001"]

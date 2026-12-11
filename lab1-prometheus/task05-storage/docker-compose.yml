@@ -5,7 +5,7 @@ services:
       - "9090:9090"
     command:
       - --config.file=/etc/prometheus/prometheus.yml
-      - --storage.tsdb.retention.time=<ВПИШИТЕ срок хранения, например 7d>
+      - --storage.tsdb.retention.time=7d
     volumes:
       - ./:/etc/prometheus:ro
       - prometheus-data:/prometheus

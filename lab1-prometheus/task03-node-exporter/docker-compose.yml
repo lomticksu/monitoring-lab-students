@@ -5,7 +5,7 @@ services:
       - "9090:9090"
     volumes:
       - ./:/etc/prometheus:ro
-      - <ВПИШИТЕ имя тома>:/prometheus
+      - prometheus-data:/prometheus
 
   node-exporter:
     image: prom/node-exporter:v1.13.1
@@ -17,4 +17,4 @@ services:
       - /:/host:ro
 
 volumes:
-  <ВПИШИТЕ имя тома>:
+  prometheus-data:
